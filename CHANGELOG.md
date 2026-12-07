@@ -3,6 +3,11 @@
 Each versioned release is described here. The section for a version is also the text of its GitHub
 release; CI publishes it when a `v<version>` tag is pushed (see "Releasing a version" in the README).
 
+## Unreleased
+
+- Under Wine on Linux, in KDE Plasma's Wayland session with more than one monitor, the tray menu opens at the
+  tray icon. It opened where Plasma wrongly reported the click, often on another monitor.
+
 ## 2.1.17
 
 - Playing from two computers, a desktop and a laptop say, with a Wrapper on each and one mailbox. Until now the
