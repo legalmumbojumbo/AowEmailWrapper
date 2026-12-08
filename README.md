@@ -191,4 +191,7 @@ Every commit on master is published as a pre-release build that the Wrapper offe
 
 1. Set `<Version>` in `Projects/AowEmailWrapper/AowEmailWrapper.csproj` (the installer takes its file name from it).
 2. Describe the release under a `## <version>` heading in `CHANGELOG.md`; that section becomes the GitHub release notes.
-3. Merge to master, then tag the merge commit `v<version>` and push the tag. CI builds the installer, checks that the tag matches the version, and publishes the release with `Installer/publish-version.ps1`.
+3. Merge to master, then tag the merge commit `v<version>` and push the tag.
+4. In a clean checkout of the tag, run `Installer/build-installer.ps1 -Sign` and then `Installer/publish-version.ps1`. The first signs the Wrapper's own program files and the installer (the script's header lists what it needs); the second checks that the tag matches the version and that the installer is signed, and publishes the release.
+
+Numbered releases are code-signed, so Windows shows their publisher. The signing certificate stays with the maintainer, which is why this step is not done by CI and why the pre-release builds are unsigned.
