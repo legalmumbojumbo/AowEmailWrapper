@@ -1,8 +1,10 @@
 # Publishes the freshly built installer as the versioned GitHub release for a v<version> tag, with the
-# matching section of CHANGELOG.md as its notes. Run by .github/workflows/build.yml when a tag is
-# pushed; it needs the GitHub CLI (gh) signed in, which the workflow provides through GH_TOKEN.
+# matching section of CHANGELOG.md as its notes. Run by the maintainer after
+# Installer\build-installer.ps1 -Sign, from a clean checkout of the tag; it needs the GitHub CLI
+# (gh) signed in. Versioned releases are signed, so an unsigned installer is refused.
 #
-# Environment: TAG (default: the tag at HEAD), COMMIT (full SHA, default: HEAD).
+# Environment: TAG (default: the tag at HEAD), COMMIT (full SHA, default: HEAD),
+# ALLOW_UNSIGNED=1 to publish an installer that is not signed.
 #
 # The tag must match the <Version> in the project, which is also the version in the installer's
 # file name: tag v2.0.1 publishes AowEmailWrapper-2.0.1-setup.exe with the "## 2.0.1" notes.
@@ -19,6 +21,14 @@ $installer = Get-ChildItem (Join-Path $root "publish\AowEmailWrapper-*-setup.exe
 if (-not $installer) { throw "No installer found in publish\. Run Installer\build-installer.ps1 first." }
 $built = $installer.Name -replace '^AowEmailWrapper-(.+)-setup\.exe$', '$1'
 if ($built -ne $version) { throw "Tag $tag does not match the built version $built. Update <Version> in the project before tagging." }
+
+if ($env:ALLOW_UNSIGNED -ne "1") {
+    $signature = Get-AuthenticodeSignature $installer.FullName
+    if ($signature.Status -ne "Valid" -or -not $signature.TimeStamperCertificate) {
+        throw "$($installer.Name) is not validly signed and timestamped ($($signature.Status)). Build it with Installer\build-installer.ps1 -Sign."
+    }
+}
+if (git -C $root status --porcelain --untracked-files=no) { throw "The checkout has uncommitted changes; build the release from a clean checkout of $tag." }
 
 # The notes are the changelog section for this version: from its "## <version>" heading to the next "## "
 $changelog = Get-Content (Join-Path $root "CHANGELOG.md")

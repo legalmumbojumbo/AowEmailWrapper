@@ -88,9 +88,9 @@ the games, and asks whether to delete the settings folder under AppData.
 Automatic updates
 -----------------
 
-Every push to `master` becomes an installable build. The GitHub Actions workflow builds the
-installer and `Installer/publish-release.ps1` publishes it as a pre-release tagged
-`v<version>-build.<run number>` for that commit, keeping the ten newest build releases. The
+Updates are the numbered releases on GitHub, each with a code-signed installer attached (see
+"Releasing a version"). The GitHub Actions workflow builds and tests every push, but publishes
+nothing: its installer is unsigned and stays a workflow artifact. The
 executable is stamped at build time with the git commit it came from (the `AowStampCommit` target
 in the project file puts it in the assembly's informational version, plus the commit date).
 
@@ -187,8 +187,11 @@ that a build on Linux does not stamp.
 Releasing a version
 -------------------
 
-Every commit on master is published as a pre-release build that the Wrapper offers through *Check for updates*. To cut a numbered release:
+The Wrapper offers a numbered release through *Check for updates* once it is published. To cut one:
 
 1. Set `<Version>` in `Projects/AowEmailWrapper/AowEmailWrapper.csproj` (the installer takes its file name from it).
 2. Describe the release under a `## <version>` heading in `CHANGELOG.md`; that section becomes the GitHub release notes.
-3. Merge to master, then tag the merge commit `v<version>` and push the tag. CI builds the installer, checks that the tag matches the version, and publishes the release with `Installer/publish-version.ps1`.
+3. Merge to master, then tag the merge commit `v<version>` and push the tag.
+4. In a clean checkout of the tag, run `Installer/build-installer.ps1 -Sign` and then `Installer/publish-version.ps1`. The first signs the Wrapper's own program files and the installer (the script's header lists what it needs); the second checks that the tag matches the version and that the installer is signed, and publishes the release.
+
+Numbered releases are code-signed, so Windows shows their publisher. The signing certificate stays with the maintainer, which is why this step is not done by CI and why CI publishes no builds of its own.

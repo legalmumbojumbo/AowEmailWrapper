@@ -73,8 +73,8 @@ namespace AowEmailWrapper.Helpers
     /// <summary>
     /// Checks the GitHub releases of the repository named in the config file for a newer build
     /// than the running one, downloads its installer and hands it to the installer on exit.
-    /// The CI workflow publishes a pre-release with the installer attached for every commit on
-    /// master, so "newer" is decided by commit rather than by version number.
+    /// "Newer" is decided by commit rather than by version number, so a release rebuilt from a
+    /// later commit under the same version is still offered.
     /// </summary>
     public static class UpdateHelper
     {
