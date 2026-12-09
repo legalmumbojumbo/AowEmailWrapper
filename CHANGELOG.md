@@ -6,7 +6,9 @@ release (see "Releasing a version" in the README).
 ## Unreleased
 
 - The installer and the Wrapper's own program files are code-signed, so Windows names the publisher
-  when you install. The automatic builds between numbered releases are not signed.
+  when you install.
+- *Check for updates* offers numbered releases only. The unsigned automatic build of every change is
+  no longer published.
 
 ## 2.1.18
 
