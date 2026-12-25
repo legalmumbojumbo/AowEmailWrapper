@@ -3,6 +3,20 @@
 Each versioned release is described here. The section for a version is also the text of its GitHub
 release; CI publishes it when a `v<version>` tag is pushed (see "Releasing a version" in the README).
 
+## Unreleased
+
+- Under Wine in KDE Plasma's Wayland session:
+  - The tray menu opens at the tray icon with Plasma 6.8 and with a panel thicker than 200 pixels too. There
+    2.1.18 opened it on another monitor.
+  - The menu opens 5 pixels above and to the left of the click where there is room, so it no longer covers the
+    icon.
+  - The menu closes when you click the desktop or another window, and when you press Escape. Until now it often
+    stayed open. A click on Plasma's panel still leaves it open.
+  - The menu stays a menu. Once the pointer had rested on one of its items, Wine handed it to KWin as an
+    ordinary window, listed in the window switcher.
+  - The tray icon's tooltip opens at the icon. It opened where Plasma wrongly reported the click, often on
+    another monitor.
+
 ## 2.1.18
 
 - Under Wine on Linux, in KDE Plasma's Wayland session with more than one monitor, the tray menu opens at the
